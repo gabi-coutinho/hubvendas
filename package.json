@@ -1,0 +1,21 @@
+{
+  "name": "hubvendas",
+  "version": "1.0.0",
+  "description": "HubVendas — gestão multicanal para marketplaces (Projeto Integrador LBD - FATEC Americana)",
+  "main": "server/server.js",
+  "scripts": {
+    "db:seed": "node database/gerar_seed.js",
+    "db:init": "node database/init.js",
+    "start": "node server/server.js",
+    "setup": "npm run db:init && npm start"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

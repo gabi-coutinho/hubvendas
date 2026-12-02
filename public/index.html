@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubVendas — Gestão Multicanal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- LOGIN -->
+<section id="tela-login" class="login">
+  <form id="form-login" class="card login-card">
+    <h1>Hub<span>Vendas</span></h1>
+    <p class="muted">Gestão multicanal para marketplaces</p>
+    <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
+    <label>Senha<input type="password" name="senha" required autocomplete="current-password"></label>
+    <button type="submit">Entrar</button>
+    <p id="login-erro" class="erro"></p>
+  </form>
+</section>
+
+<!-- APLICAÇÃO -->
+<section id="tela-app" hidden>
+  <header class="topo">
+    <h1>Hub<span>Vendas</span></h1>
+    <nav>
+      <button data-aba="painel" class="ativa">Painel</button>
+      <button data-aba="produtos">Produtos</button>
+      <button data-aba="anuncios">Anúncios</button>
+      <button data-aba="pedidos">Pedidos</button>
+      <button data-aba="usuarios" class="so-admin">Usuários</button>
+    </nav>
+    <div class="usuario"><span id="nome-usuario"></span> <button id="sair" class="link">Sair</button></div>
+  </header>
+
+  <main>
+    <!-- PAINEL -->
+    <div id="aba-painel" class="aba">
+      <div id="kpis" class="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>Faturamento por canal</h3><div id="graf-canal"></div></div>
+        <div class="card"><h3>Faturamento por mês</h3><div id="graf-mes"></div></div>
+      </div>
+      <div class="card"><h3>Top 5 produtos</h3><table id="tab-top"></table></div>
+    </div>
+
+    <!-- PRODUTOS -->
+    <div id="aba-produtos" class="aba" hidden>
+      <form id="filtro-produtos" class="filtros card">
+        <input name="busca" placeholder="Buscar nome ou SKU">
+        <select name="categoria" data-meta="categorias"><option value="">Categoria</option></select>
+        <select name="loja" data-meta="lojas"><option value="">Loja</option></select>
+        <select name="canal" data-meta="canais"><option value="">Vendido no canal</option></select>
+        <select name="tipo"><option value="">Tipo</option><option value="simples">Simples</option><option value="kit">Kit</option></select>
+        <input name="precoMin" type="number" step="0.01" placeholder="Preço mín. de">
+        <input name="precoMax" type="number" step="0.01" placeholder="até">
+        <input name="estoqueMax" type="number" placeholder="Estoque ≤">
+        <select name="ordem"><option value="nome">Ordenar: nome</option><option value="sku">SKU</option><option value="custo">Custo</option><option value="preco_minimo">Preço mínimo</option><option value="estoque">Estoque</option><option value="vendas">Vendas</option></select>
+        <select name="dir"><option value="asc">↑</option><option value="desc">↓</option></select>
+        <button type="submit">Filtrar</button>
+        <button type="button" id="novo-produto" class="secundario">+ Novo produto</button>
+      </form>
+      <p class="muted" id="cont-produtos"></p>
+      <table id="tab-produtos"></table>
+    </div>
+
+    <!-- ANÚNCIOS -->
+    <div id="aba-anuncios" class="aba" hidden>
+      <form id="filtro-anuncios" class="filtros card">
+        <input name="busca" placeholder="Título, SKU ou código do canal">
+        <select name="canal" data-meta="canais"><option value="">Canal</option></select>
+        <select name="status"><option value="">Status</option><option>ativo</option><option>pausado</option><option>encerrado</option></select>
+        <label class="chk"><input type="checkbox" name="abaixoMinimo" value="1"> Só abaixo do preço mínimo</label>
+        <select name="ordem"><option value="canal">Ordenar: canal</option><option value="preco">Preço</option><option value="margem">Menor margem</option></select>
+        <button type="submit">Filtrar</button>
+      </form>
+      <p class="muted" id="cont-anuncios"></p>
+      <table id="tab-anuncios"></table>
+    </div>
+
+    <!-- PEDIDOS -->
+    <div id="aba-pedidos" class="aba" hidden>
+      <form id="filtro-pedidos" class="filtros card">
+        <input name="busca" placeholder="Nº do pedido ou cliente">
+        <select name="canal" data-meta="canais"><option value="">Canal</option></select>
+        <select name="loja" data-meta="lojas"><option value="">Loja</option></select>
+        <select name="status"><option value="">Status</option><option>pendente</option><option>faturado</option><option>enviado</option><option>entregue</option><option>cancelado</option></select>
+        <input name="uf" maxlength="2" placeholder="UF" style="width:60px">
+        <input name="de" type="date"> <input name="ate" type="date">
+        <select name="ordem"><option value="data">Ordenar: data</option><option value="total">Total</option><option value="cliente">Cliente</option></select>
+        <select name="dir"><option value="desc">↓</option><option value="asc">↑</option></select>
+        <button type="submit">Filtrar</button>
+        <button type="button" id="novo-pedido" class="secundario">+ Novo pedido</button>
+      </form>
+      <p class="muted" id="cont-pedidos"></p>
+      <table id="tab-pedidos"></table>
+    </div>
+
+    <!-- USUÁRIOS -->
+    <div id="aba-usuarios" class="aba" hidden>
+      <form id="form-usuario" class="filtros card">
+        <input name="nome" placeholder="Nome" required>
+        <input name="email" type="email" placeholder="E-mail (único)" required>
+        <input name="senha" type="password" placeholder="Senha (mín. 6)" required>
+        <select name="perfil"><option value="operador">Operador</option><option value="admin">Admin</option></select>
+        <button type="submit">Cadastrar usuário</button>
+      </form>
+      <table id="tab-usuarios"></table>
+    </div>
+  </main>
+</section>
+
+<dialog id="modal"><div id="modal-corpo"></div></dialog>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
